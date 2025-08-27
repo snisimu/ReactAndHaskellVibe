@@ -1,0 +1,20 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(mkdir:*)",
+      "Bash(stack new:*)",
+      "Bash(mv:*)",
+      "Bash(rm:*)",
+      "Bash(npm init:*)",
+      "Bash(npm install:*)",
+      "Bash(stack build)",
+      "Bash(timeout 600 stack build)",
+      "Bash(stack build:*)",
+      "Bash(ghc:*)",
+      "Bash(stack exec:*)",
+      "Bash(timeout 10 stack build:*)"
+    ],
+    "deny": [],
+    "ask": []
+  }
+}

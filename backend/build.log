@@ -1,0 +1,34 @@
+aeson         > configure
+aeson         > Configuring aeson-2.1.2.1...
+aeson         > build with ghc-9.6.6
+aeson         > Preprocessing library for aeson-2.1.2.1..
+aeson         > Building library for aeson-2.1.2.1..
+aeson         > [ 1 of 35] Compiling Data.Aeson.Internal.ByteString
+aeson         > [ 2 of 35] Compiling Data.Aeson.Internal.Functions
+aeson         > [ 3 of 35] Compiling Data.Aeson.Internal.TH
+aeson         > [ 4 of 35] Compiling Data.Aeson.Internal.Text
+aeson         > [ 5 of 35] Compiling Data.Aeson.Internal.Word8
+aeson         > [ 6 of 35] Compiling Data.Aeson.Internal.Integer
+aeson         > [ 7 of 35] Compiling Data.Aeson.Key
+aeson         > [ 8 of 35] Compiling Data.Aeson.Decoding.Tokens
+aeson         > [ 9 of 35] Compiling Data.Aeson.Decoding.Internal
+aeson         > [10 of 35] Compiling Data.Aeson.KeyMap
+aeson         > [11 of 35] Compiling Data.Aeson.Parser.UnescapePure
+aeson         > [12 of 35] Compiling Data.Aeson.Parser.Unescape
+aeson         > [13 of 35] Compiling Data.Aeson.Decoding.ByteString.Lazy
+aeson         > [14 of 35] Compiling Data.Aeson.Decoding.ByteString
+aeson         > [15 of 35] Compiling Data.Aeson.Types.Generic
+aeson         > [16 of 35] Compiling Data.Aeson.Types.Internal
+aeson         > [17 of 35] Compiling Data.Aeson.Parser.Internal
+aeson         > 
+aeson         > [19 of 35] Compiling Data.Attoparsec.Time.Internal
+aeson         > <no location info>: error:
+aeson         >     /tmp/ghc19914_0/ghc_93.s: hPutBuf: hardware fault (Input/output error)
+aeson         > 
+aeson         > /tmp/stack-a62c11460891da8b/aeson-2.1.2.1/attoparsec-iso8601/src/Data/Attoparsec/Time/Internal.hs:22:1: error:
+aeson         >     Bad interface file: /home/snisi/.stack/programs/x86_64-linux/ghc-tinfo6-9.6.6/lib/ghc-9.6.6/lib/../lib/x86_64-linux-ghc-9.6.6/base-4.18.2.1/Data/Int.hi
+aeson         >         /home/snisi/.stack/programs/x86_64-linux/ghc-tinfo6-9.6.6/lib/ghc-9.6.6/lib/../lib/x86_64-linux-ghc-9.6.6/base-4.18.2.1/Data/Int.hi: withBinaryFile: hardware fault (Input/output error)
+aeson         > 
+aeson         > /tmp/stack-a62c11460891da8b/aeson-2.1.2.1/attoparsec-iso8601/src/Data/Attoparsec/Time/Internal.hs:24:1: error:
+aeson         >     Bad interface file: /home/snisi/.stack/snapshots/x86_64-linux-tinfo6/0ff67fa04a2062594f8965e1a939dfc04ca9a54270d30e44e9a0cae8b3598976/9.6.6/lib/x86_64-linux-ghc-9.6.6/time-compat-1.9.6.1-AaxVvCc9wJUGrBqt5imCuS/Data/Time/Clock/Compat.hi
+aeson         >         /home/snisi/.stack/snapshots/x86_64-linux-tinfo6/0ff67fa04a2062594f8965e1a939dfc04ca9a54270d30e44e9a0cae8b3598976/9.6.6/lib/x86_64-linux-ghc-9.6.6/time-compat-1.9.6.1-AaxVvCc9wJUGrBqt5imCuS/Data/Time/Clock/Compat.hi: withBinaryFile: hardware fault (Input/output error)
