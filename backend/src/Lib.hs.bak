@@ -1,0 +1,115 @@
+{-# LANGUAGE DataKinds #-}
+{-# LANGUAGE TypeOperators #-}
+{-# LANGUAGE OverloadedStrings #-}
+
+module Lib
+    ( runApp
+    ) where
+
+import Servant
+import Servant.Server
+import Servant.HTML.Lucid
+import Network.Wai
+import Network.Wai.Handler.Warp
+import Network.Wai.Middleware.Cors
+import Network.Wai.Application.Static
+import Lucid
+import Data.Aeson
+import Data.Text
+import Data.Text.Encoding
+import System.FilePath
+import Control.Monad.IO.Class
+-- import Network.HTTP.Client
+-- import Network.HTTP.Client.TLS
+-- import qualified Data.ByteString.Lazy as L
+
+data Message = Message { message :: Text } deriving (Show)
+
+instance ToJSON Message where
+  toJSON (Message msg) = object ["message" .= msg]
+
+data AppData = AppData 
+  { appName :: Text
+  , version :: Text
+  , features :: [Text]
+  } deriving (Show)
+
+instance ToJSON AppData where
+  toJSON (AppData name ver feats) = object 
+    [ "appName" .= name
+    , "version" .= ver
+    , "features" .= feats
+    ]
+
+data ReactComponent = ReactComponent 
+  { component :: Text
+  , props :: Value
+  } deriving (Show)
+
+instance ToJSON ReactComponent where
+  toJSON (ReactComponent comp p) = object 
+    [ "component" .= comp
+    , "props" .= p 
+    ]
+
+data ReactResponse = ReactResponse { html :: Text } deriving (Show)
+
+instance FromJSON ReactResponse where
+  parseJSON = withObject "ReactResponse" $ \o -> ReactResponse
+    <$> o .: "html"
+
+type API = "api" :> "hello" :> Get '[JSON] Message
+      :<|> "api" :> "data" :> Get '[JSON] AppData  
+      :<|> "api" :> "react" :> ReqBody '[JSON] ReactComponent :> Post '[HTML] (Html ())
+      :<|> "react" :> "hello" :> Get '[HTML] (Html ())
+      :<|> "react" :> "user" :> Capture "name" Text :> Get '[HTML] (Html ())
+      :<|> Raw
+
+homePage :: Html ()
+homePage = html_ $ do
+  head_ $ do
+    title_ "Haskell Web App with Servant"
+    meta_ [charset_ "utf-8"]
+    meta_ [name_ "viewport", content_ "width=device-width, initial-scale=1"]
+  body_ $ do
+    div_ [id_ "app"] $ do
+      h1_ "Welcome to the Web App!"
+      p_ "Backend: Haskell with Servant and Lucid"
+      p_ "Serving static files directly from Servant"
+      div_ [id_ "content"] $ do
+        p_ "This page is served directly from Servant!"
+
+renderReactComponent :: ReactComponent -> IO (Html ())
+renderReactComponent _ = do
+  -- Placeholder implementation - will add HTTP client later
+  return $ div_ $ do
+    h1_ "React Component Placeholder"
+    p_ "This will call the Node.js server to render React components"
+
+server :: Server API  
+server = return (Message "Hello from Haskell with Servant!")
+    :<|> return (AppData "React Haskell App" "1.0.0" ["SSR", "API", "Integration"])
+    :<|> renderReactComponent
+    :<|> do 
+      let helloProps = object ["message" .= ("Hello from Haskell!" :: Text)]
+      liftIO $ renderReactComponent (ReactComponent "HelloWorld" helloProps)
+    :<|> \name -> do
+      let userProps = object 
+            [ "name" .= name
+            , "email" .= (name <> "@example.com")
+            , "role" .= ("Developer" :: Text)
+            ]
+      liftIO $ renderReactComponent (ReactComponent "UserCard" userProps)
+    :<|> serveDirectoryWith (defaultWebAppSettings "static")
+
+api :: Proxy API
+api = Proxy
+
+app :: Application
+app = cors (const $ Just simpleCorsResourcePolicy
+    { corsRequestHeaders = ["Content-Type"]
+    , corsMethods = ["GET", "POST", "OPTIONS"]
+    }) $ serve api server
+
+runApp :: IO ()
+runApp = run 8080 app

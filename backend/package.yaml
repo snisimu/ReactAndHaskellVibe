@@ -30,6 +30,11 @@ dependencies:
 - warp
 - aeson
 - text
+- wai-app-static
+- filepath
+# - http-client
+# - http-client-tls
+# - bytestring
 
 ghc-options:
 - -Wall

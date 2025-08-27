@@ -25,7 +25,7 @@ source-repository head
 
 library
   exposed-modules:
-      Lib
+      LibSimple
   other-modules:
       Paths_webapp
   autogen-modules:
@@ -36,12 +36,14 @@ library
   build-depends:
       aeson
     , base >=4.7 && <5
+    , filepath
     , lucid
     , servant
     , servant-lucid
     , servant-server
     , text
     , wai
+    , wai-app-static
     , wai-cors
     , warp
   default-language: Haskell2010
@@ -58,12 +60,14 @@ executable webapp-exe
   build-depends:
       aeson
     , base >=4.7 && <5
+    , filepath
     , lucid
     , servant
     , servant-lucid
     , servant-server
     , text
     , wai
+    , wai-app-static
     , wai-cors
     , warp
     , webapp
@@ -82,12 +86,14 @@ test-suite webapp-test
   build-depends:
       aeson
     , base >=4.7 && <5
+    , filepath
     , lucid
     , servant
     , servant-lucid
     , servant-server
     , text
     , wai
+    , wai-app-static
     , wai-cors
     , warp
     , webapp

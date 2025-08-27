@@ -12,7 +12,17 @@
       "Bash(stack build:*)",
       "Bash(ghc:*)",
       "Bash(stack exec:*)",
-      "Bash(timeout 10 stack build:*)"
+      "Bash(timeout 10 stack build:*)",
+      "Bash(git checkout:*)",
+      "Bash(cabal build:*)",
+      "Bash(npm run server:*)",
+      "Bash(stack run:*)",
+      "Bash(chcp:*)",
+      "Bash(curl:*)",
+      "Bash(npm run build:*)",
+      "Bash(stack clean:*)",
+      "Bash(stack:*)",
+      "Bash(python:*)"
     ],
     "deny": [],
     "ask": []

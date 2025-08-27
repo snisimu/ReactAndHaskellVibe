@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>React + Haskell Integration Demo</title>
+    <style>
+        body { font-family: Arial, sans-serif; max-width: 800px; margin: 0 auto; padding: 20px; }
+        .demo-section { border: 1px solid #ccc; padding: 15px; margin: 10px 0; border-radius: 8px; }
+        .success { background: #d4edda; border-color: #c3e6cb; }
+        .code { background: #f8f9fa; padding: 10px; border-radius: 4px; font-family: 'Courier New', monospace; }
+    </style>
+</head>
+<body>
+    <h1>React + Haskell Integration Demo</h1>
+    
+    <div class="demo-section success">
+        <h2>✅ Node.js React SSR Server</h2>
+        <p>Successfully running on <strong>http://localhost:3001</strong></p>
+        <p>Provides endpoints to render React components server-side</p>
+    </div>
+    
+    <div class="demo-section">
+        <h2>🔧 Integration Architecture</h2>
+        <ol>
+            <li><strong>Frontend (React):</strong> Components defined in TypeScript/JSX</li>
+            <li><strong>Node.js SSR Server:</strong> Renders React components to HTML strings</li>
+            <li><strong>Haskell Backend:</strong> Calls Node.js server via HTTP to get rendered HTML</li>
+            <li><strong>Client:</strong> Receives server-rendered React components in Haskell pages</li>
+        </ol>
+    </div>
+    
+    <div class="demo-section">
+        <h2>🧪 Test the React SSR Server</h2>
+        <p>You can test the React rendering directly:</p>
+        <div class="code">
+curl -X POST http://localhost:3001/render \
+     -H "Content-Type: application/json" \
+     -d '{"component": "HelloWorld", "props": {"message": "Hello from Haskell!"}}'
+        </div>
+        <p>Expected response:</p>
+        <div class="code">
+{"html":"&lt;div style=\"padding:20px;font-family:Arial\"&gt;&lt;h1&gt;Hello from React!&lt;/h1&gt;&lt;p&gt;Hello from Haskell!&lt;/p&gt;&lt;p&gt;Called from Haskell backend&lt;/p&gt;&lt;/div&gt;"}
+        </div>
+    </div>
+    
+    <div class="demo-section">
+        <h2>🎯 Available React Components</h2>
+        <h3>HelloWorld Component</h3>
+        <div class="code">
+POST /render
+{
+  "component": "HelloWorld",
+  "props": {"message": "Your message here"}
+}
+        </div>
+        
+        <h3>UserCard Component</h3>
+        <div class="code">
+POST /render  
+{
+  "component": "UserCard",
+  "props": {
+    "name": "John Doe",
+    "email": "john@example.com", 
+    "role": "Developer"
+  }
+}
+        </div>
+    </div>
+    
+    <div class="demo-section">
+        <h2>📝 Next Steps</h2>
+        <ul>
+            <li>Add HTTP client dependencies to Haskell backend</li>
+            <li>Build and run the Haskell server</li>
+            <li>Test endpoints: <code>/react/hello</code> and <code>/react/user/[name]</code></li>
+            <li>Extend with more complex React components as needed</li>
+        </ul>
+    </div>
+    
+    <div class="demo-section">
+        <h2>🚀 How to Run</h2>
+        <p><strong>Start React SSR Server:</strong></p>
+        <div class="code">cd frontend && npm run server</div>
+        
+        <p><strong>Start Haskell Backend:</strong></p>
+        <div class="code">cd backend && stack run</div>
+        
+        <p><strong>Visit:</strong> <code>http://localhost:8080</code></p>
+    </div>
+</body>
+</html>

@@ -1,6 +1,6 @@
 module Main (main) where
 
-import Lib
+import LibSimple
 
 main :: IO ()
-main = runApp
+main = runSimpleApp
